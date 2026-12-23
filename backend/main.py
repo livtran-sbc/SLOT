@@ -254,7 +254,7 @@ def assign_freezer_location(request: FreezerMicronicWriteRequests):
     sample_type = request.dna_type
 
     table_prefix = 'chi' if sample_type == 'Chimerism' else 'gdna'
-    lgr.info('Selected DNA type'.format(sample_type))
+    lgr.info('Selected DNA type: {}'.format(sample_type))
 
     # initialize booleans as True
     # front end will check the following in sequential order:
