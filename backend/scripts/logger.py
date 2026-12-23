@@ -1,7 +1,9 @@
 import os
 import logging
 
-log_directory = ""
+from get_user import get_user
+
+log_directory = os.getcwd()
 
 def get_logger():
 
@@ -29,7 +31,8 @@ def get_logger():
     stream_handler = logging.StreamHandler()
     stream_handler.setLevel(logging.INFO)
 
-    sunet = os.environ['WINDOWS_USERNAME']
+    #sunet = os.environ['WINDOWS_USERNAME']
+    sunet = get_user()
 
     formatter = logging.Formatter(f"%(asctime)s %(levelname)s [{sunet}] %(message)s")
 

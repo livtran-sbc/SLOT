@@ -5,6 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, TypedDict
 
+# REMOVE LATER
+from get_user import get_user
+
 import os
 
 # this section needs to be before the logger is established so the 'WINDOWS_USERNAME' environment variable
@@ -14,9 +17,9 @@ if 'MTILDA_SERVER' not in os.environ:
     #print('IN DEV -- SETTING ENVIRONMENT VARIABLES')
     set_env_vars()
 
-# this may be removed after authentication is added
-import subprocess
-os.environ['WINDOWS_USERNAME'] = "WIN\\{}".format(subprocess.run('whoami', capture_output=True).stdout.strip().decode().split('\\')[1])
+#this may need to be removed after adding authentication
+#import subprocess
+#os.environ['WINDOWS_USERNAME'] = "WIN\\{}".format(subprocess.run('whoami', capture_output=True).stdout.strip().decode().split('\\')[1])
 
 from scripts.logger import get_logger
 lgr = get_logger()
@@ -156,7 +159,8 @@ def link_micronic_codes(request: MicronicWriteRequests):
                 values = [(
                           int(row['extraction number']),
                           row['micronic code'],
-                           os.environ['WINDOWS_USERNAME'],
+                           #os.environ['WINDOWS_USERNAME'],
+                          get_user(),
                            datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3],
                             dna_type
                            ) for row in valid_rows]
@@ -301,7 +305,8 @@ def assign_freezer_location(request: FreezerMicronicWriteRequests):
                 # RecordCreatedWhen
                 datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3],
                 # RecordCreatedBy
-                os.environ['WINDOWS_USERNAME']
+                #os.environ['WINDOWS_USERNAME']
+                get_user()
             ) for row in new_slots]
 
             # write new locations into <>_micronic_tubes

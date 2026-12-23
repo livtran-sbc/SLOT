@@ -5,6 +5,8 @@ import json
 
 from datetime import datetime
 
+from get_user import get_user
+
 from scripts.logger import get_logger
 from scripts.queries import *
 
@@ -73,7 +75,7 @@ class dbUtility:
         if other_messages is not None:
             event_details[other_messages[0]] = other_messages[1]
 
-        self.insert_records('audit_log', [(re.sub('_', ' ', function).title(), json.dumps(event_details, default=str), os.environ['WINDOWS_USERNAME'], datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3], status)])
+        self.insert_records('audit_log', [(re.sub('_', ' ', function).title(), json.dumps(event_details, default=str), get_user(), datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3], status)])
 
 ####################################################################################################################################################################
 
@@ -213,7 +215,8 @@ class dbUtility:
         values = [(
             int(row['extraction number']),
             row['micronic code'],
-            os.environ['WINDOWS_USERNAME'],
+            #os.environ['WINDOWS_USERNAME'],
+            get_user(),
             datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3],
             dna_type
         ) for row in rows]
@@ -405,7 +408,6 @@ class dbUtility:
             return '', valid
 
         self.logger.info('Valid Freezer Box Barcode!')
-
         return res[0], valid
 
     # function to get occupied positions
@@ -459,7 +461,8 @@ class dbUtility:
             # RecordCreatedWhen
             datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3],
             # RecordCreatedBy
-            os.environ['WINDOWS_USERNAME']
+            #os.environ['WINDOWS_USERNAME']
+            get_user()
         ) for row in rows]
 
         with self.sConn.cursor() as cursor:
