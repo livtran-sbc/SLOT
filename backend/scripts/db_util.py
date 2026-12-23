@@ -419,15 +419,15 @@ class dbUtility:
             FROM {dna}_micronic_tubes tubes
             INNER JOIN dbo.{dna}_freezer_boxes fb
             ON fb.PK = tubes.FK_FreezerBox
-            LEFT JOIN ngs_dilution_sample_map map
+            LEFT JOIN assignment_map map
             ON tubes.Location = map.PositionName
             WHERE fb.BoxBarcode = %(barcode)s
             ORDER by map.pk DESC)
 
             SELECT positionname
-            FROM ngs_dilution_sample_map
+            FROM assignment_map
             WHERE pk <= (select pk
-            FROM ngs_dilution_sample_map 
+            FROM assignment_map 
             WHERE PositionName = (SELECT location FROM last_position))
         '''
 
